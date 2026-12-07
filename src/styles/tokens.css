@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Sekitar — Design Tokens
+   "Warm local cartography": kertas krem, hijau pandan, marigold, terakota.
+
+   Aturan pakai:
+   - Hanya token yang benar-benar dipakai di sini. Token baru ditambahkan
+     bersamaan dengan pemakaian pertamanya, bukan sebagai cadangan.
+   - base.css, app.css, map.css, dan pages.css tidak menulis warna mentah;
+     transparansi memakai color-mix(in srgb, var(--token) N%, transparent).
+   - Periksa dengan `npm run lint:tokens`.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     Primitif — nilai mentah palet. Hanya dipakai oleh token semantik di bawah.
+     ------------------------------------------------------------------------ */
+
+  /* Kertas */
+  --paper-50: #ffffff;
+  --paper-100: #faf7f1;
+  --paper-200: #f4efe5;
+  --paper-300: #f3eee4;
+  --paper-400: #ece4d5;
+  --paper-500: #e6dfd2;
+  --paper-600: #d6ccba;
+
+  /* Tinta */
+  --ink-900: #16211b;
+  --ink-700: #3b4a42;
+  --ink-500: #6f7c74;
+  --ink-400: #98a29b;
+
+  /* Hijau pandan (identitas) */
+  --green-700: #0b4438;
+  --green-600: #12594a;
+  --green-100: #e3f1ea;
+  --green-50: #f0f7f3;
+
+  /* Marigold (aksen) */
+  --amber-900: #4a2c00;
+  --amber-600: #f2a63b;
+  --amber-100: #fdf1da;
+
+  /* Tanah (kesalahan) */
+  --clay-600: #c6473a;
+  --clay-100: #fbe9e6;
+
+  /* Hijau status (berhasil) */
+  --leaf-600: #1f8a5b;
+
+  /* ------------------------------------------------------------------------
+     Semantik — permukaan, garis, teks
+     ------------------------------------------------------------------------ */
+
+  --bg: var(--paper-100);
+  --bg-deep: var(--paper-200);
+  --surface: var(--paper-50);
+  --surface-2: var(--paper-300);
+  --surface-3: var(--paper-400);
+  /* Putih hangat untuk panel yang menempel di atas kertas. */
+  --surface-warm: #fffdf9;
+
+  --ink: var(--ink-900);
+  --ink-2: var(--ink-700);
+  --muted: var(--ink-500);
+  --faint: var(--ink-400);
+
+  --line: var(--paper-500);
+  --line-strong: var(--paper-600);
+
+  --brand: var(--green-600);
+  --brand-strong: var(--green-700);
+  --brand-soft: var(--green-100);
+  --brand-tint: var(--green-50);
+  /* Hijau muda untuk garis peta dan choropleth. */
+  --brand-light: #7fb9a6;
+
+  --accent: var(--amber-600);
+  --accent-soft: var(--amber-100);
+  --accent-ink: var(--amber-900);
+
+  --danger: var(--clay-600);
+  --danger-soft: var(--clay-100);
+  --success: var(--leaf-600);
+
+  /* ------------------------------------------------------------------------
+     Kategori usaha — diaktifkan lewat [data-cat] di bawah
+     ------------------------------------------------------------------------ */
+
+  --cat-kuliner: #d9583f;
+  --cat-kuliner-soft: #fbeae5;
+  --cat-retail: #2f6fa6;
+  --cat-retail-soft: #e9f1f8;
+  --cat-jasa: #6c5bd4;
+  --cat-jasa-soft: #efecfc;
+  --cat-sembako: #6e8a2c;
+  --cat-sembako-soft: #f0f4e3;
+  --cat-galon: #0e8c86;
+  --cat-galon-soft: #e4f5f3;
+
+  --cat: var(--brand);
+  --cat-soft: var(--brand-soft);
+
+  /* ------------------------------------------------------------------------
+     Tipografi
+     ------------------------------------------------------------------------ */
+
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13.5px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 21px;
+
+  /* Judul halaman memakai clamp() langsung di pages.css karena setiap
+     heading punya rentang sendiri. */
+
+  /* ------------------------------------------------------------------------
+     Radius dan elevasi
+     ------------------------------------------------------------------------ */
+
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(22, 33, 27, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(22, 33, 27, 0.18);
+  --shadow-lg: 0 30px 70px -24px rgba(22, 33, 27, 0.3);
+  --shadow-sheet: 0 -18px 50px -20px rgba(22, 33, 27, 0.24);
+
+  /* ------------------------------------------------------------------------
+     Gerak — durasi mengikuti batas animasi di core/motion.js
+     ------------------------------------------------------------------------ */
+
+  --t-fast: 140ms;
+  --t-base: 200ms;
+  --t-slow: 320ms;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ------------------------------------------------------------------------
+     Tata letak
+     ------------------------------------------------------------------------ */
+
+  --header-h: 64px;
+  --panel-w: 408px;
+  --detail-w: 430px;
+
+  /* Latar kanvas peta (sebelum ubin termuat). */
+  --map-canvas: #ebe5d9;
+}
+
+/* --------------------------------------------------------------------------
+   Kategori: satu atribut, dua token
+   -------------------------------------------------------------------------- */
+
+[data-cat="kuliner"] {
+  --cat: var(--cat-kuliner);
+  --cat-soft: var(--cat-kuliner-soft);
+}
+[data-cat="retail"] {
+  --cat: var(--cat-retail);
+  --cat-soft: var(--cat-retail-soft);
+}
+[data-cat="jasa"] {
+  --cat: var(--cat-jasa);
+  --cat-soft: var(--cat-jasa-soft);
+}
+[data-cat="sembako"] {
+  --cat: var(--cat-sembako);
+  --cat-soft: var(--cat-sembako-soft);
+}
+[data-cat="galon"] {
+  --cat: var(--cat-galon);
+  --cat-soft: var(--cat-galon-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Penyesuaian per lebar layar.
+   Batas 880 px juga dipakai `src/lib/viewport.js` dan media query CSS lain.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  :root {
+    --panel-w: 372px;
+    --detail-w: 400px;
+  }
+}
+
+@media (max-width: 880px) {
+  :root {
+    --header-h: 58px;
+  }
+}

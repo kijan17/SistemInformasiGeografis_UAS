@@ -1,0 +1,656 @@
+/* ==========================================================================
+   Halaman Home — Maket 3D Pekanbaru
+   Permukaan hijau pandan tua (`--brand-strong`) dengan pemetaan semantik
+   khusus Home. Tanpa warna mentah (hex/rgb/hsl); diperiksa `npm run lint:tokens`.
+   ========================================================================== */
+
+body[data-view="home"] {
+  color-scheme: dark;
+  overflow: hidden;
+  background: var(--brand-strong);
+  color: var(--paper-50);
+}
+
+/* --------------------------------------------------------------------------
+   Topbar adaptif saat Home aktif (floating glass pandan gelap di atas 3D)
+   -------------------------------------------------------------------------- */
+
+body[data-view="home"] .topbar__pill {
+  background: color-mix(in srgb, var(--brand-strong) 74%, transparent);
+  border-color: color-mix(in srgb, var(--paper-50) 18%, transparent);
+  box-shadow:
+    0 14px 34px -10px color-mix(in srgb, var(--ink) 45%, transparent),
+    0 2px 8px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+body[data-view="home"] .brand__mark {
+  background: color-mix(in srgb, var(--paper-50) 16%, transparent);
+  color: var(--paper-50);
+  box-shadow: none;
+}
+
+body[data-view="home"] .brand__word {
+  color: var(--paper-50);
+}
+
+body[data-view="home"] .nav__pill {
+  background: color-mix(in srgb, var(--paper-50) 14%, transparent);
+  border-color: color-mix(in srgb, var(--paper-50) 18%, transparent);
+}
+
+body[data-view="home"] .nav__link {
+  color: color-mix(in srgb, var(--paper-50) 80%, transparent);
+}
+
+body[data-view="home"] .nav__link:hover,
+body[data-view="home"] .nav__link.is-active {
+  color: var(--paper-50);
+}
+
+body[data-view="home"] .nav__link.is-active::after {
+  background: var(--accent);
+}
+
+body[data-view="home"] .topbar__cta {
+  background: var(--paper-50);
+  color: var(--brand-strong);
+  box-shadow: none;
+}
+
+body[data-view="home"] .topbar__cta:hover {
+  background: var(--surface-warm);
+}
+
+/* --------------------------------------------------------------------------
+   Kanvas & latar Home
+   -------------------------------------------------------------------------- */
+
+.home {
+  --home-bg: var(--brand-strong);
+  --home-ink: var(--paper-50);
+  --home-surface: color-mix(in srgb, var(--paper-50) 10%, transparent);
+  --home-tool-bg: color-mix(in srgb, var(--brand-strong) 74%, transparent);
+  --home-muted: color-mix(in srgb, var(--paper-50) 84%, transparent);
+  --home-line: color-mix(in srgb, var(--paper-50) 22%, transparent);
+  --home-glow: color-mix(in srgb, var(--paper-50) 7%, var(--brand-strong));
+  --home-gx: 72%;
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--home-ink);
+  background:
+    radial-gradient(
+      68% 92% at var(--home-gx) 50%,
+      var(--home-glow) 0%,
+      color-mix(in srgb, var(--home-glow) 85%, transparent) 58%,
+      transparent 100%
+    ),
+    var(--home-bg);
+}
+
+.home__topo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.home__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Kolom teks, filter kategori, dan tombol aksi
+   -------------------------------------------------------------------------- */
+
+.home__col {
+  position: fixed;
+  z-index: 3;
+  left: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(48vw, 540px);
+}
+
+.home__title {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 5.4vw, 78px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.home__title span {
+  display: block;
+  -webkit-text-stroke: 1.2px var(--home-ink);
+  color: transparent;
+}
+
+.home__title span.is-filled {
+  color: var(--home-ink);
+}
+
+.home__title em {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+  letter-spacing: -0.02em;
+}
+
+.home__sub {
+  margin: 0;
+  max-width: 440px;
+  color: var(--home-muted);
+  line-height: 1.6;
+  font-size: var(--fs-md);
+  text-wrap: pretty;
+}
+
+.home__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 22px 0 18px;
+}
+
+.home__pill {
+  --pill-accent: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--paper-50) 16%, transparent);
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--paper-50) 7%, transparent);
+  color: var(--home-ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  transition:
+    background var(--t-base) var(--ease),
+    color var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease),
+    opacity var(--t-base) var(--ease);
+}
+
+.home__pill[data-cat] {
+  --pill-accent: var(--cat);
+}
+
+.home__pill:hover {
+  background: color-mix(in srgb, var(--pill-accent) 10%, color-mix(in srgb, var(--paper-50) 10%, transparent));
+  border-color: color-mix(in srgb, var(--pill-accent) 48%, var(--paper-50));
+}
+
+.home__pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--home-ink);
+  flex: none;
+  transition: box-shadow var(--t-base) var(--ease);
+}
+
+.home__pill[data-cat] i {
+  background: var(--cat);
+}
+
+.home__pill small {
+  color: var(--home-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home__pill.is-active {
+  background: var(--accent);
+  color: var(--brand-strong);
+  border-color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.home__pill.is-active:not([data-cat]) i {
+  background: var(--brand-strong);
+}
+
+.home__pill.is-active:not([data-cat]) small {
+  color: color-mix(in srgb, var(--brand-strong) 78%, transparent);
+}
+
+.home__pill[data-cat].is-active {
+  background: color-mix(in srgb, var(--cat) 90%, var(--brand-strong));
+  color: var(--paper-50);
+  border-color: color-mix(in srgb, var(--cat) 72%, var(--paper-50));
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--cat) 75%, transparent);
+}
+
+.home__pill[data-cat].is-active i {
+  background: var(--paper-50);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper-50) 26%, transparent);
+}
+
+.home__pill[data-cat].is-active small {
+  color: color-mix(in srgb, var(--paper-50) 86%, transparent);
+}
+
+.home__pills:has(.is-active) .home__pill:not(.is-active) {
+  opacity: 0.82;
+}
+
+.home__pills:has(.is-active) .home__pill:not(.is-active):hover {
+  opacity: 1;
+}
+
+.home__cap {
+  margin: -6px 0 16px;
+  max-width: 440px;
+  min-height: 1.3em;
+  font-size: var(--fs-sm);
+  color: var(--home-muted);
+  text-wrap: pretty;
+}
+
+.home__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.home__btn,
+.home__relief {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-base);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background var(--t-base) var(--ease),
+    border-color var(--t-base) var(--ease),
+    color var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease);
+}
+
+.home__btn {
+  gap: 12px;
+  padding: 5px 6px 5px 20px;
+  background: var(--paper-50);
+  color: var(--ink-900);
+  border: 1px solid color-mix(in srgb, var(--paper-50) 90%, transparent);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.home__btn:hover {
+  background: var(--surface-warm);
+}
+
+.home__btn-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-strong);
+  color: var(--paper-50);
+  flex: none;
+  transition:
+    background var(--t-base) var(--ease),
+    transform var(--t-base) var(--ease);
+}
+
+.home__btn-icon .icon {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--t-base) var(--ease);
+}
+
+.home__btn:hover .home__btn-icon {
+  background: var(--brand);
+}
+
+.home__btn:hover .home__btn-icon .icon {
+  transform: translateX(2px);
+}
+
+.home__relief {
+  gap: 8px;
+  padding: 0 18px;
+  background: var(--home-tool-bg);
+  color: var(--home-ink);
+  border: 1px solid var(--home-line);
+  backdrop-filter: blur(8px);
+}
+
+.home__relief-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--home-muted);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.home__relief:hover {
+  background: color-mix(in srgb, var(--paper-50) 14%, var(--home-tool-bg));
+  border-color: color-mix(in srgb, var(--paper-50) 38%, transparent);
+}
+
+.home__relief:hover .home__relief-icon {
+  color: var(--home-ink);
+}
+
+.home__relief[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 16%, var(--home-tool-bg));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.home__relief[aria-pressed="true"] .home__relief-icon {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__btn {
+    transition:
+      transform var(--t-base) var(--ease),
+      background var(--t-base) var(--ease),
+      box-shadow var(--t-base) var(--ease);
+  }
+  .home__btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.home a:focus-visible,
+.home button:focus-visible,
+body[data-view="home"] .topbar a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Indikator muat, petunjuk, kompas, dan kartu ringkasan kelurahan
+   -------------------------------------------------------------------------- */
+
+.home__load {
+  position: fixed;
+  z-index: 7;
+  left: 22px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  color: var(--home-muted);
+}
+
+.home__load i {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 2px;
+  background: var(--home-line);
+  overflow: hidden;
+}
+
+.home__load i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+.home__help {
+  position: fixed;
+  z-index: 3;
+  right: 22px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  margin: 0;
+  max-width: 240px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  text-align: right;
+  color: var(--home-muted);
+}
+
+.home__tools {
+  position: fixed;
+  z-index: 4;
+  right: 22px;
+  top: calc(var(--header-h) + 8px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home__tool {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--home-line);
+  border-radius: 50%;
+  background: var(--home-tool-bg);
+  color: var(--home-ink);
+  backdrop-filter: blur(8px);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    opacity var(--t-fast) var(--ease);
+}
+
+.home__tool:hover {
+  background: var(--home-line);
+  border-color: color-mix(in srgb, var(--paper-50) 40%, transparent);
+}
+
+.home__tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.home__tool .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.home__compass {
+  width: 42px;
+  height: 42px;
+}
+
+.home__compass svg {
+  transform: rotate(var(--r, 0deg));
+}
+
+.home__compass-n {
+  fill: var(--accent);
+}
+
+.home__compass-s {
+  fill: var(--home-line);
+}
+
+.home__zoom-group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--home-line);
+  border-radius: var(--r-pill);
+  background: var(--home-tool-bg);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+}
+
+.home__zoom-group .home__tool {
+  width: 38px;
+  height: 36px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.home__zoom-group .home__tool + .home__tool {
+  border-top: 1px solid var(--home-line);
+}
+
+.home__pan.is-active {
+  background: var(--home-ink);
+  color: var(--home-bg);
+  border-color: var(--home-ink);
+}
+
+.home__vfx {
+  color: var(--accent);
+}
+
+.home__vfx.is-paused {
+  color: var(--home-muted);
+  opacity: 0.65;
+}
+
+.home__card {
+  position: fixed;
+  z-index: 8;
+  width: 228px;
+  padding: 14px 16px;
+  border: 1px solid var(--home-line);
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--paper-50) 12%, var(--brand-strong));
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(12px);
+}
+
+.home__card b {
+  display: block;
+  padding-right: 22px;
+  font-size: var(--fs-md);
+  letter-spacing: -0.02em;
+  color: var(--home-ink);
+  overflow-wrap: break-word;
+}
+
+.home__card small {
+  color: var(--home-muted);
+  font-size: var(--fs-sm);
+}
+
+.home__card p {
+  margin: 10px 0 12px;
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  color: var(--home-ink);
+}
+
+.home__card a {
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home__card-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--home-muted);
+}
+
+.home__card-close:hover {
+  color: var(--home-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Tata letak layar sempit (selaras batas 880 px di viewport.js)
+   -------------------------------------------------------------------------- */
+
+.home.is-stack .home__col {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  width: 100%;
+  padding: 28px 6vw calc(22px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--brand-strong) 84%, transparent) 18%,
+    var(--brand-strong) 42%
+  );
+}
+
+.home.is-stack .home__help {
+  display: none;
+}
+
+.home.is-stack .home__title {
+  margin-bottom: 10px;
+  font-size: clamp(30px, 8.8vw, 48px);
+}
+
+.home.is-stack .home__sub {
+  font-size: var(--fs-base);
+}
+
+.home.is-stack .home__pills {
+  margin: 14px 0 12px;
+  gap: 6px;
+}
+
+.home.is-stack .home__pill {
+  padding: 6px 12px;
+  font-size: var(--fs-sm);
+}
+
+.home.is-stack .home__cap {
+  margin: -4px 0 12px;
+}
+
+.home.is-stack .home__btn {
+  padding: 5px 6px 5px 18px;
+}
+
+.home.is-stack .home__relief {
+  padding: 0 16px;
+}
+
+.home.is-stack .home__tools {
+  right: 14px;
+}
+
+@media (max-width: 880px) {
+  body[data-view="home"] .topbar__meta,
+  body[data-view="home"] .brand__word {
+    display: none;
+  }
+}

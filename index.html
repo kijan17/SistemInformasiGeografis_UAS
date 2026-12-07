@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Sekitar — Temukan usaha lokal di sekitarmu</title>
+    <meta
+      name="description"
+      content="Sekitar memetakan 30 UMKM di Pekanbaru. Cari kuliner, jasa, toko, dan sembako terdekat lewat peta yang mudah dijelajahi."
+    />
+    <meta name="theme-color" content="#FAF7F1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sekitar — Usaha lokal di sekitarmu" />
+    <meta
+      property="og:description"
+      content="Jelajahi 30 UMKM Pekanbaru di peta: kuliner, jasa, toko, sembako, dan isi ulang galon."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
+  </head>
+  <body data-view="home">
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <header class="topbar">
+      <div class="topbar__pill">
+        <a class="brand" href="?view=home" data-nav="home" aria-label="Sekitar, beranda">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s7-7.4 7-12a7 7 0 1 0-14 0c0 4.6 7 12 7 12Z" fill="currentColor" />
+              <circle cx="12" cy="9" r="2.6" fill="#F2A63B" />
+            </svg>
+          </span>
+          <span class="brand__word" translate="no">sekitar<span class="brand__dot">.</span></span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Navigasi utama">
+          <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+          <a class="nav__link is-active" href="?view=home" data-nav="home" aria-current="page">Home</a>
+          <a class="nav__link" href="?view=explore" data-nav="explore">Jelajah</a>
+          <a class="nav__link" href="?view=insight" data-nav="insight">Insight</a>
+          <a class="nav__link" href="?view=tentang" data-nav="tentang">Tentang</a>
+        </nav>
+
+        <div class="topbar__meta">
+          <a class="topbar__cta" href="?view=insight" aria-label="Lihat insight 30 UMKM">
+            <span id="headerCount">30</span> UMKM
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="home" id="home" aria-label="Beranda Sekitar">
+        <canvas class="home__topo" id="homeTopo" aria-hidden="true"></canvas>
+        <canvas
+          class="home__canvas"
+          id="homeCanvas"
+          aria-label="Maket 3D Pekanbaru. Klik kelurahan untuk memperbesar dan melihat ringkasannya."
+          role="img"
+        ></canvas>
+
+        <div class="home__col">
+          <h1 class="home__title" id="homeTitle">
+            <span>Temukan usaha</span>
+            <span>lokal <em>di sekitarmu.</em></span>
+          </h1>
+          <p class="home__sub" id="homeSub">
+            Peta UMKM Pekanbaru dari survei lapangan. Pilih kategori, dan maket menunjukkan sebarannya.
+          </p>
+          <div class="home__pills" id="homePills" role="group" aria-label="Filter kategori"></div>
+          <p class="home__cap" id="homeCap" aria-live="polite"></p>
+          <div class="home__actions">
+            <a class="home__btn" id="homeExploreBtn" href="?view=explore" data-home-explore>
+              <span>Jelajahi usaha</span>
+              <span class="home__btn-icon" aria-hidden="true">
+                <span class="icon" data-icon="arrow-right"></span>
+              </span>
+            </a>
+            <button class="home__relief" id="homeReliefBtn" type="button" aria-pressed="false">
+              <span class="icon home__relief-icon" data-icon="layers" aria-hidden="true"></span>
+              <span class="home__relief-label">Ratakan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home__load" id="homeLoad" aria-hidden="true">
+          <span id="homeLoadCount">0</span>
+          <i id="homeLoadBar"></i>
+        </div>
+        <p class="home__help" id="homeHelp">
+          Seret untuk putar, klik kanan/Shift untuk geser, gulir untuk zoom. Klik kelurahan untuk ringkasan.
+        </p>
+        <div class="home__tools" aria-label="Kontrol maket 3D">
+          <button
+            class="home__tool home__compass"
+            id="homeCompass"
+            type="button"
+            aria-label="Kembalikan maket menghadap utara, tengah, dan reset zoom"
+            title="Reset arah, posisi, dan zoom"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path class="home__compass-n" d="M12 2 17 13H7z" />
+              <path class="home__compass-s" d="M12 22 7 13h10z" />
+            </svg>
+          </button>
+          <div class="home__zoom-group" role="group" aria-label="Perbesar dan perkecil maket">
+            <button
+              class="home__tool"
+              id="homeZoomIn"
+              type="button"
+              aria-label="Perbesar maket"
+              title="Perbesar maket"
+            >
+              <span class="icon" data-icon="plus" aria-hidden="true"></span>
+            </button>
+            <button
+              class="home__tool"
+              id="homeZoomOut"
+              type="button"
+              aria-label="Perkecil maket"
+              title="Perkecil maket"
+            >
+              <span class="icon" data-icon="minus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <button
+            class="home__tool home__pan"
+            id="homePanBtn"
+            type="button"
+            aria-label="Mode geser maket"
+            aria-pressed="false"
+            title="Mode geser maket (atau klik kanan / Shift + geser)"
+          >
+            <span class="icon" data-icon="move" aria-hidden="true"></span>
+          </button>
+          <button
+            class="home__tool home__vfx"
+            id="homeVfxBtn"
+            type="button"
+            aria-label="Jeda efek visual"
+            aria-pressed="false"
+            title="Jeda efek visual"
+          >
+            <span class="icon" data-icon="sparkles" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="home__card" id="homeCard" role="region" aria-label="Ringkasan kelurahan" hidden>
+          <button class="home__card-close" id="homeCardClose" type="button" aria-label="Tutup ringkasan">
+            ×
+          </button>
+          <b id="homeCardName"></b>
+          <small id="homeCardKec"></small>
+          <p id="homeCardMeta"></p>
+          <a id="homeCardLink" href="?view=explore">Lihat di Jelajah</a>
+        </div>
+      </section>
+
+      <section class="explore" id="explore" hidden aria-label="Jelajah UMKM">
+        <aside class="panel is-half" id="panel" aria-label="Panel pencarian usaha">
+          <button class="sheet-handle" id="sheetHandle" type="button" aria-label="Perbesar atau perkecil panel">
+            <span aria-hidden="true"></span>
+          </button>
+
+          <div class="sheet-summary">
+            <div>
+              <strong id="sheetCount">30 usaha</strong>
+              <span id="sheetSub">di Pekanbaru</span>
+            </div>
+            <button class="btn btn--soft btn--sm" id="sheetFilterBtn" type="button">
+              <span class="icon" data-icon="sliders" aria-hidden="true"></span> Filter
+            </button>
+          </div>
+
+          <div class="panel__scroll" id="panelScroll">
+            <section class="intro" aria-labelledby="introTitle">
+              <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>SIG UMKM Pekanbaru</p>
+              <h1 id="introTitle">Temukan usaha lokal <em>di sekitarmu.</em></h1>
+              <p class="intro__sub" id="introSub">30 usaha di 7 kelurahan, siap dijelajahi.</p>
+            </section>
+
+            <div class="search" role="search">
+              <span class="icon search__icon" data-icon="search" aria-hidden="true"></span>
+              <input
+                id="searchInput"
+                name="q"
+                type="search"
+                inputmode="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Cari nama usaha, kategori, kelurahan…"
+                aria-label="Cari usaha"
+              />
+              <button class="search__clear" id="searchClear" type="button" aria-label="Hapus pencarian" hidden>
+                <span class="icon" data-icon="x" aria-hidden="true"></span>
+              </button>
+              <kbd class="search__kbd" aria-hidden="true">⌘&nbsp;K</kbd>
+            </div>
+
+            <div class="loc-row">
+              <button class="btn btn--soft" id="locateBtn" type="button">
+                <span class="icon" data-icon="crosshair" aria-hidden="true"></span>
+                <span id="locateLabel">Lokasi saya</span>
+              </button>
+              <label class="select select--radius">
+                <span class="sr-only">Radius pencarian</span>
+                <select id="radiusSelect" name="radius" aria-label="Radius pencarian">
+                  <option value="0">Semua jarak</option>
+                  <option value="250">250 m</option>
+                  <option value="500">500 m</option>
+                  <option value="1000">1 km</option>
+                  <option value="2000">2 km</option>
+                  <option value="5000">5 km</option>
+                </select>
+              </label>
+            </div>
+            <p class="loc-note" id="locNote">Jarak dihitung dari pusat Pekanbaru.</p>
+
+            <div class="chips" id="categoryChips" role="group" aria-label="Kategori usaha"></div>
+
+            <div class="toolbar">
+              <button class="btn btn--outline" id="filterBtn" type="button" aria-haspopup="dialog">
+                <span class="icon" data-icon="sliders" aria-hidden="true"></span>
+                Filter
+                <span class="btn__count" id="filterCount" hidden>0</span>
+              </button>
+              <label class="select select--sort">
+                <span class="icon" data-icon="arrow-up-down" aria-hidden="true"></span>
+                <span class="sr-only">Urutkan hasil</span>
+                <select id="sortSelect" name="sort" aria-label="Urutkan hasil">
+                  <option value="terdekat">Terdekat</option>
+                  <option value="nama">Nama A–Z</option>
+                  <option value="omzet">Omzet tertinggi</option>
+                  <option value="lama">Paling lama usaha</option>
+                  <option value="terbaru">Terbaru dicatat</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="active-filters" id="activeFilters" aria-label="Filter aktif"></div>
+
+            <div class="results-head">
+              <p class="results-count" id="resultCount" aria-live="polite">Memuat usaha…</p>
+              <button class="link" id="resetFilters" type="button">Reset</button>
+            </div>
+
+            <div class="cards" id="resultList" aria-label="Daftar usaha"></div>
+          </div>
+        </aside>
+
+        <div class="map-shell" id="mapShell">
+          <div id="map" role="application" aria-label="Peta sebaran UMKM Pekanbaru. Gunakan daftar di panel untuk navigasi alternatif."></div>
+          <div class="map-tint" aria-hidden="true"></div>
+          <div class="map-loading" id="mapLoading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Menyiapkan peta…</span>
+          </div>
+
+          <div class="map-ui">
+            <div class="map-top">
+              <div class="map-badge">
+                <span class="map-badge__dot" aria-hidden="true"></span>
+                <span>Peta UMKM</span>
+                <span class="map-badge__count" id="mapCount">30 titik</span>
+              </div>
+              <div class="basemap-toggle" role="group" aria-label="Peta dasar">
+                <button type="button" data-basemap="light" aria-pressed="true">Terang</button>
+                <button type="button" data-basemap="satellite" aria-pressed="false">Satelit</button>
+              </div>
+            </div>
+
+            <div class="map-controls">
+              <div class="ctl-group">
+                <button class="ctl" id="zoomIn" type="button" aria-label="Perbesar peta" title="Perbesar peta">
+                  <span class="icon" data-icon="plus" aria-hidden="true"></span>
+                </button>
+                <button class="ctl" id="zoomOut" type="button" aria-label="Perkecil peta" title="Perkecil peta">
+                  <span class="icon" data-icon="minus" aria-hidden="true"></span>
+                </button>
+                <button class="ctl" id="mapResetView" type="button" aria-label="Kembalikan tampilan awal peta" title="Tampilan awal peta">
+                  <span class="icon" data-icon="rotate" aria-hidden="true"></span>
+                </button>
+              </div>
+              <button class="ctl" id="mapLocate" type="button" aria-label="Temukan lokasi saya" title="Temukan lokasi saya">
+                <span class="icon" data-icon="crosshair" aria-hidden="true"></span>
+              </button>
+              <button class="ctl" id="mapFullscreen" type="button" aria-label="Layar penuh" title="Layar penuh">
+                <span class="icon" data-icon="maximize" aria-hidden="true"></span>
+              </button>
+              <div class="layer-wrap">
+                <button class="ctl" id="layerBtn" type="button" aria-label="Lapisan peta" title="Lapisan peta" aria-expanded="false">
+                  <span class="icon" data-icon="layers" aria-hidden="true"></span>
+                </button>
+                <div class="layer-menu" id="layerMenu" hidden>
+                  <label class="check">
+                    <input type="checkbox" id="toggleBoundary" checked />
+                    <span>Batas kelurahan</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" id="togglePotensi" checked />
+                    <span>Potensi UMKM</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" id="toggleClusters" checked />
+                    <span>Kelompokkan titik</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" id="toggleRoads" checked />
+                    <span>Jalan utama</span>
+                  </label>
+                  <label class="check">
+                    <input type="checkbox" id="toggleBuffer" />
+                    <span>Buffer 250 m</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="legend" id="legend">
+              <button class="legend__toggle" id="legendToggle" type="button" aria-expanded="true">
+                <span>Legenda</span>
+                <span class="icon" data-icon="chevron-down" aria-hidden="true"></span>
+              </button>
+              <div class="legend__body" id="legendBody"></div>
+            </div>
+          </div>
+
+          <div id="tooltip" class="map-tooltip" role="status" aria-live="off"></div>
+          <div id="chooser" class="map-chooser" hidden></div>
+        </div>
+      </section>
+
+      <section class="page" id="insight" hidden aria-labelledby="insightTitle"></section>
+      <section class="page" id="tentang" hidden aria-labelledby="aboutTitle"></section>
+    </main>
+
+    <aside class="detail" id="detail" role="dialog" aria-labelledby="detailTitle" aria-hidden="true"></aside>
+
+    <dialog class="dialog" id="filterDialog" aria-labelledby="filterTitle">
+      <form class="sheet" id="filterForm">
+        <header class="sheet__head">
+          <div>
+            <p class="eyebrow">Saring</p>
+            <h2 id="filterTitle">Filter usaha</h2>
+          </div>
+          <button class="icon-btn" id="filterClose" type="button" aria-label="Tutup filter">
+            <span class="icon" data-icon="x" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <div class="sheet__body">
+          <fieldset class="field">
+            <legend>Jarak dari titik awal</legend>
+            <div class="pill-group" id="radiusPills">
+              <label><input type="radio" name="filterRadius" value="0" /><span>Semua</span></label>
+              <label><input type="radio" name="filterRadius" value="250" /><span>250 m</span></label>
+              <label><input type="radio" name="filterRadius" value="500" /><span>500 m</span></label>
+              <label><input type="radio" name="filterRadius" value="1000" /><span>1 km</span></label>
+              <label><input type="radio" name="filterRadius" value="2000" /><span>2 km</span></label>
+              <label><input type="radio" name="filterRadius" value="5000" /><span>5 km</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="field__label" for="filterTier">Skala omzet / bulan</label>
+            <select class="input" id="filterTier" name="tier">
+              <option value="semua">Semua skala</option>
+              <option value="t1">Di bawah Rp2 jt</option>
+              <option value="t2">Rp2–5 jt</option>
+              <option value="t3">Rp5–15 jt</option>
+              <option value="t4">Di atas Rp15 jt</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="filterKelurahan">Kelurahan</label>
+            <select class="input" id="filterKelurahan" name="kelurahan">
+              <option value="semua">Semua kelurahan</option>
+            </select>
+          </div>
+
+          <label class="switch">
+            <span>
+              <strong>Hanya yang di marketplace</strong>
+              <small>Usaha yang sudah terhubung ke marketplace digital.</small>
+            </span>
+            <input type="checkbox" id="filterMarketplace" name="marketplace" />
+            <span class="switch__track" aria-hidden="true"><span></span></span>
+          </label>
+        </div>
+
+        <footer class="sheet__foot">
+          <button class="btn btn--ghost" id="filterReset" type="button">Reset</button>
+          <button class="btn btn--primary" id="filterApply" type="submit">Terapkan filter</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/app/main.js"></script>
+  </body>
+</html>

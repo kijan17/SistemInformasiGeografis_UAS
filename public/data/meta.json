@@ -1,0 +1,76 @@
+{
+  "judul": "SIG UMKM Pekanbaru",
+  "sumber": "Survei lapangan UMKM (GIS.xlsx)",
+  "dibuatPada": "2026-11-30",
+  "jumlah": 30,
+  "kategori": {
+    "kuliner": {
+      "label": "Kuliner",
+      "icon": "utensils",
+      "jumlah": 14
+    },
+    "retail": {
+      "label": "Toko & Retail",
+      "icon": "shopping-bag",
+      "jumlah": 8
+    },
+    "jasa": {
+      "label": "Jasa",
+      "icon": "wrench",
+      "jumlah": 5
+    },
+    "sembako": {
+      "label": "Sembako",
+      "icon": "wheat",
+      "jumlah": 2
+    },
+    "galon": {
+      "label": "Isi Ulang Galon",
+      "icon": "droplets",
+      "jumlah": 1
+    }
+  },
+  "kecamatan": {
+    "Rumbai": 11,
+    "Marpoyan Damai": 5,
+    "Tenayan Raya": 5,
+    "Tuahmadani": 3,
+    "Rumbai Timur": 2,
+    "Lima Puluh": 2,
+    "Payung Sekaki": 1,
+    "Bukit Raya": 1
+  },
+  "kelurahan": {
+    "Umban Sari": 10,
+    "Sidomulyo Timur": 4,
+    "Rejosari": 4,
+    "Sidomulyo Barat": 2,
+    "Rintis": 2,
+    "Sialangmunggu": 1,
+    "Labuh Baru Timur": 1,
+    "Limbungan Baru": 1,
+    "Lembah Sari": 1,
+    "Wonorejo": 1,
+    "Tangkerang Selatan": 1,
+    "Bambukuning": 1,
+    "Limbungan": 1
+  },
+  "marketplace": 7,
+  "digitalisasi": 28,
+  "medianOmzet": 3500000,
+  "totalOmzet": 218800000,
+  "bbox": [
+    101.391731,
+    0.451971,
+    101.483029,
+    0.576774
+  ],
+  "titikGanda": 0,
+  "titikLuarBatas": 0,
+  "catatan": [
+    "Omzet ditampilkan sebagai tier; angka persis bersifat opsional di panel detail.",
+    "Tidak tersedia jam buka, rating, telepon, atau foto usaha pada dataset.",
+    "Semua titik berada di dalam batas kelurahan Pekanbaru (BIG, 83 kelurahan).",
+    "Batas wilayah: BIG - BATAS_WILAYAH edisi 2022 (15 kecamatan, 83 kelurahan)."
+  ]
+}

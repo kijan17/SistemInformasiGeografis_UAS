@@ -1,0 +1,28 @@
+{
+  "name": "sig-apps",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sekitar — SIG UMKM Pekanbaru",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "lint:tokens": "node tools/check-tokens.mjs",
+    "smoke": "node tools/smoke.mjs",
+    "preview": "vite preview",
+    "etl": "python tools/etl.py",
+    "seed": "python tools/seed-supabase.py",
+    "fix-coords": "python tools/fix_northing_easting.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "gsap": "^3.15.1",
+    "ol": "^10.6.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "vite": "^8.3.4"
+  }
+}
